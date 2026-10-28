@@ -146,7 +146,7 @@ When creating a new GitHub release, follow these steps IN ORDER:
 7. **Publish to WordPress.org** (listing live since 3.29.4, 2026-10-16):
    `~/sysadmin/plugin-ops` clones the tag, runs 11 gates (Plugin Check included) and
    commits trunk, `tags/<ver>` and `assets/`. The SVN password lives only on
-   peter-desktop and travels over ssh stdin; the listing images are staged in
+   peter-vm (`~/.config/wporg/svn.pass`) and travels over ssh stdin; the listing images are staged in
    `svn-assets/` and copied to wwwchoice `~/cuft-svn-assets/`. Dry run first:
    ```bash
    ssh wwwchoice 'IFS= read -r WPORG_SVN_PASS; export WPORG_SVN_PASS WPORG_SVN_USER=jaffray
