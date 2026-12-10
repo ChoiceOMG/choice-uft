@@ -153,8 +153,17 @@ When creating a new GitHub release, follow these steps IN ORDER:
      cd ~/plugin-ops && set -a && . ./.env && set +a
      ./plugin-ops release choice-universal-form-tracker --version 3.x.x --dry-run --assets ~/cuft-svn-assets' < ~/.config/wporg/svn.pass
    ```
-   Drop `--dry-run` for the real commit. A readme-only change still needs a new version:
-   the release is built from the tag, so the tag's readme is what the directory shows.
+   Drop `--dry-run` for the real commit. A change that goes through plugin-ops needs a
+   new version: the release is built from the tag, so the tag's readme is what the
+   directory shows.
+
+   **Readme-header refresh (`Tested up to`) needs no version.** WordPress.org reads the
+   header from the stable tag's readme. After Plugin Check and a smoke test of the built
+   `--wporg` package on the new WordPress, commit the line in git, then commit the same
+   `readme.txt` to SVN `trunk/` and `tags/<stable>/` from a sparse checkout
+   (`svn ci --username jaffray --password-from-stdin < ~/.config/wporg/svn.pass`). The
+   git, trunk and tag copies stay byte-identical. Client sites on the GitHub build are
+   not touched. Done for 7.2 on 2026-12-10 (r3860464).
 
 ### Post-Release Validation
 
